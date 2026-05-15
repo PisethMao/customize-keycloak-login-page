@@ -1,0 +1,13 @@
+services:
+    keycloak:
+        image: quay.io/keycloak/keycloak:latest
+        container_name: keycloak-custom-theme
+        command: start-dev
+        ports:
+            - "8080:8080"
+        environment:
+            KC_BOOTSTRAP_ADMIN_USERNAME: admin
+            KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+        volumes:
+            - ./keycloak-themes:/opt/keycloak/providers
+        restart: unless-stopped
